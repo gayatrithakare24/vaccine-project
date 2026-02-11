@@ -1,7 +1,81 @@
-<h2>Register</h2>
-<form method="post">
-  Email: <input name="email"><br>
-  Password: <input type="password" name="password"><br>
-  <button>Register</button>
+<!DOCTYPE html>
+<html>
+<head>
+<title>Register</title>
+<style>
+body {
+    font-family: Arial;
+    background: linear-gradient(to right, #667eea, #764ba2);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+.box {
+    background: white;
+    padding: 30px;
+    width: 350px;
+    border-radius: 12px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.2);
+}
+input {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+}
+button {
+    width: 100%;
+    padding: 10px;
+    background: #667eea;
+    color: white;
+    border: none;
+}
+.alert {
+    padding: 10px;
+    border-radius: 6px;
+    margin-bottom: 10px;
+    color: white;
+    animation: slideDown 0.5s ease forwards;
+}
+.error { background: #e74c3c; }
+.success { background: #2ecc71; }
+
+@keyframes slideDown {
+    from {opacity: 0; transform: translateY(-20px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+</style>
+</head>
+<body>
+
+<div class="box">
+<h2>Create Account</h2>
+
+{% with messages = get_flashed_messages() %}
+{% if messages %}
+    {% for message in messages %}
+        <div class="alert {% if 'successful' in message %}success{% else %}error{% endif %}">
+            {{ message }}
+        </div>
+    {% endfor %}
+{% endif %}
+{% endwith %}
+
+<form method="POST">
+<input type="email" name="email" placeholder="Email" required>
+<input type="password" name="password" placeholder="Password" required>
+<input type="password" name="confirm_password" placeholder="Confirm Password" required>
+<button type="submit">Register</button>
 </form>
-<a href="/login">Login</a>
+
+<p>Already have account? <a href="/login">Login</a></p>
+</div>
+
+<script>
+setTimeout(() => {
+    document.querySelectorAll('.alert').forEach(a => a.style.opacity="0");
+}, 3000);
+</script>
+
+</body>
+</html>

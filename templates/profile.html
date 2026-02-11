@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Profile</title>
+<style>
+body { font-family: Arial; background:#ecf0f1; text-align:center; padding-top:100px; }
+.card {
+    background:white;
+    width:400px;
+    margin:auto;
+    padding:40px;
+    border-radius:12px;
+    box-shadow:0 0 20px rgba(0,0,0,0.2);
+}
+a {
+    display:inline-block;
+    margin-top:15px;
+    padding:10px 20px;
+    background:#3498db;
+    color:white;
+    text-decoration:none;
+    border-radius:6px;
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+<h1>User Profile</h1>
+<p>Email: <strong>{{ email }}</strong></p>
+<a href="/dashboard">Back to Dashboard</a>
+</div>
+
+</body>
+</html>
