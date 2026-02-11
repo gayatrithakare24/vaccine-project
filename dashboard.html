@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Vaccination Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<h1>💉 Child Vaccination Dashboard</h1>
+
+<!-- Add Child Form -->
+<div class="card">
+    <h2>Add Child</h2>
+    <input type="text" id="name" placeholder="Child Name"><br><br>
+    <input type="text" id="city" placeholder="City"><br><br>
+    <input type="text" id="center" placeholder="Center"><br><br>
+    <button onclick="addChild()">Add Child</button>
+</div>
+
+<!-- Children List -->
+<div class="card">
+    <h2>Children List</h2>
+    <ul id="childrenList"></ul>
+</div>
+
+<!-- Chart -->
+<div class="chart-container">
+    <canvas id="myChart"></canvas>
+</div>
+
+<script>
+let chart;
+
+function addChild() {
+    const formData = new FormData();
+    formData.append("name", document.getElementById("name").value);
+    formData.append("city", document.getElementById("city").value);
+    formData.append("center", document.getElementById("center").value);
+
+    fetch("/add_child", {
+        method: "POST",
+        body: formData
+    })
+    .then(response => response.json())
+    .then(data => {
+        alert(data.message);
+        loadChildren();
+    });
+}
+
+function loadChildren() {
+    fetch("/get_children")
+    .then(response => response.json())
+    .then(data => {
+
+        const list = document.getElementById("childrenList");
+        list.innerHTML = "";
+
+        let cities = {};
+        
+        data.forEach(child => {
+            const li = document.createElement("li");
+            li.innerText = `${child.name} - ${child.city} - ${child.center} - Vaccines: ${child.vaccinations}`;
+            list.appendChild(li);
+
+            if (!cities[child.city]) {
+                cities[child.city] = 0;
+            }
+            cities[child.city] += child.vaccinations;
+        });
+
+        updateChart(cities);
+    });
+}
+
+function updateChart(cityData) {
+
+    if (chart) {
+        chart.destroy();
+    }
+
+    const ctx = document.getElementById("myChart").getContext("2d");
+
+    chart = new Chart(ctx, {
+        type: "bar",
+        data: {
+            labels: Object.keys(cityData),
+            datasets: [{
+                label: "Vaccinations per City",
+                data: Object.values(cityData),
+                backgroundColor: ["#4CAF50", "#2196F3", "#FF9800", "#9C27B0"]
+            }]
+        }
+    });
+}
+
+loadChildren();
+</script>
+
+</body>
+</html>
