@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <h1 style="color:red;">THIS IS NEW DASHBOARD</h1>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h2>👶 My Children Dashboard</h2>
+
+    <button class="add-btn" onclick="openModal()">+ Add Child</button>
+
+    <div id="childContainer"></div>
+</div>
+
+<!-- Modal -->
+<div class="modal" id="childModal">
+    <h3>Add Child</h3>
+    <form method="POST" action="/add-child">
+        <input name="name" placeholder="Child Name" required><br><br>
+        <input type="date" name="dob" required><br><br>
+        <input name="location" placeholder="City / State" required><br><br>
+        <button type="submit" class="add-btn">Save</button>
+        <button type="button" onclick="closeModal()">Cancel</button>
+    </form>
+</div>
+
+<script>
+function openModal() {
+    document.getElementById("childModal").style.display = "block";
+}
+
+function closeModal() {
+    document.getElementById("childModal").style.display = "none";
+}
+
+function loadChildren() {
+    fetch("/children")
+    .then(res => res.json())
+    .then(data => {
+        const container = document.getElementById("childContainer");
+        container.innerHTML = "";
+
+        if(data.length === 0){
+            container.innerHTML = "<p>No children added yet.</p>";
+        }
+
+        data.forEach(child => {
+            container.innerHTML += `
+                <div class="card">
+                    <h3>${child.name}</h3>
+                    <p>Age: ${child.age_months} months</p>
+                    <p>Location: ${child.location}</p>
+                    <p>Vaccines: ${child.vaccines ? child.vaccines.join(", ") : "Calculating..."}</p>
+                    <button class="reminder-btn">Enable Reminder</button>
+                    <button class="delete-btn">Delete</button>
+                </div>
+            `;
+        });
+    });
+}
+
+loadChildren();
+</script>
+
+</body>
+</html>
